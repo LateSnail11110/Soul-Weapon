@@ -1,0 +1,426 @@
+# LateSMP - SoulWeapons | Texte im MiniMessage-Format. Nach Änderungen: /souladmin reload
+
+permissions:
+  use: lateweapons.use
+  admin: lateweapons.admin
+  give: lateweapons.give
+  reload: lateweapons.reload
+
+# Welten ohne Fähigkeiten und Belohnungen
+disabled-worlds: []
+
+soul:
+  max-level: 100
+  xp-base: 100
+  xp-exponent: 1.35      # XP für das nächste Level = xp-base * Level^xp-exponent
+  points-per-level: 5
+  level-up-sound: entity.player.levelup
+  rewards:
+    default-mob-xp: 10
+    boss-xp: 500
+    boss-points: 25
+    bosses: [ENDER_DRAGON, WITHER, WARDEN, ELDER_GUARDIAN]
+    pvp-xp: 75
+    pvp-points: 2
+    mobs:                 # Ausnahmen je Mob-Typ
+      BLAZE: 20
+      ENDERMAN: 18
+      WITHER_SKELETON: 22
+      SILVERFISH: 2
+      ENDERMITE: 2
+
+# Besondere Herausforderungen (täglicher Reset). Typen: MOB_KILLS, BOSS_KILLS, PVP_KILLS, ABILITY_USES
+challenges:
+  hunter: {type: MOB_KILLS, name: "Monsterjäger", goal: 50, xp: 300, points: 5}
+  titan: {type: BOSS_KILLS, name: "Titanenbezwinger", goal: 1, xp: 800, points: 20}
+  duelist: {type: PVP_KILLS, name: "Duellant", goal: 3, xp: 400, points: 8}
+  channeler: {type: ABILITY_USES, name: "Seelenweber", goal: 30, xp: 200, points: 4}
+
+anti-farm:
+  blocked-spawn-reasons: [SPAWNER, TRIAL_SPAWNER, SPAWNER_EGG, SLIME_SPLIT, DISPENSE_EGG, BUILD_IRONGOLEM, COMMAND, EGG]
+  max-kills-per-chunk: 25
+  chunk-window-seconds: 600
+  pvp-victim-cooldown-minutes: 60
+  block-same-ip: true
+  min-victim-playtime-minutes: 30
+
+weapon-xp:
+  per-level: 100          # XP für Level n -> n+1 = per-level * n
+  mob-kill: 10
+  boss-kill: 200
+  pvp-kill: 60
+  ability-hit: 5
+
+balance:
+  damage-per-level: 0.15  # Zusatzschaden pro Waffenlevel
+  awakened-damage: 0.5
+  power-per-level: 0.025  # Fähigkeitsstärke pro Level
+  cooldown-reduction-per-level: 0.01
+  pvp-multiplier: 0.6     # Fähigkeitsschaden gegen Spieler
+  max-pvp-damage: 8.0     # Obergrenze (8 = 4 Herzen, vor Rüstung)
+
+awakening:
+  default-cost: 100
+  sound: block.end_portal.spawn
+  finish-sound: ui.toast.challenge_complete
+
+altar:
+  name: "<dark_purple><bold>Soul Altar"
+  craftable: true
+  recipe:
+    shape: ["ASA", "ODO", "OOO"]
+    ingredients: {A: AMETHYST_SHARD, S: SOUL_LANTERN, O: OBSIDIAN, D: DIAMOND_BLOCK}
+  upgrade-cost: 10        # Soul Points
+  upgrade-xp: 100         # Waffen-XP
+  particle: SOUL_FIRE_FLAME
+  open-sound: block.respawn_anchor.charge
+  craft-sound: block.anvil.use
+
+rarities:
+  COMMON: "<white>COMMON"
+  RARE: "<aqua>RARE"
+  EPIC: "<light_purple>EPIC"
+  LEGENDARY: "<gold>LEGENDARY"
+  MYTHIC: "<red><bold>MYTHIC"
+
+weapons:
+  inferno_blade:
+    name: "<gold>Inferno Blade"
+    awakened-name: "<gold><bold>✦ Herz der Supernova ✦"
+    material: NETHERITE_SWORD
+    rarity: LEGENDARY
+    required-soul-level: 20
+    awakening-cost: 150
+    description: "Geschmiedet in ewiger Glut."
+    ability: "Feuerwelle"
+    ultimate: "Supernova"
+    cooldown: 12
+    ultimate-cooldown: 70
+    damage: 5
+    ultimate-damage: 8
+    radius: 5
+    particle: FLAME
+    awakened-particle: SOUL_FIRE_FLAME
+    sound: item.firecharge.use
+    ultimate-sound: entity.generic.explode
+    bonus-damage: 0
+    recipe: {NETHERITE_INGOT: 2, BLAZE_ROD: 16, MAGMA_BLOCK: 16}
+  frostbite:
+    name: "<aqua>Frostbite"
+    awakened-name: "<aqua><bold>✦ Ewiger Winter ✦"
+    material: DIAMOND_SWORD
+    rarity: RARE
+    required-soul-level: 5
+    awakening-cost: 80
+    description: "Kälter als jede Nacht."
+    ability: "Frostnova (Verlangsamung)"
+    ultimate: "Absoluter Nullpunkt"
+    cooldown: 14
+    ultimate-cooldown: 70
+    damage: 3
+    ultimate-damage: 6
+    radius: 5
+    particle: SNOWFLAKE
+    awakened-particle: END_ROD
+    sound: block.glass.break
+    ultimate-sound: entity.player.hurt_freeze
+    bonus-damage: 0
+    recipe: {DIAMOND: 4, BLUE_ICE: 8, SNOW_BLOCK: 16}
+  thunderstrike:
+    name: "<yellow>Thunderstrike"
+    awakened-name: "<yellow><bold>✦ Zorn des Himmels ✦"
+    material: DIAMOND_AXE
+    rarity: EPIC
+    required-soul-level: 12
+    awakening-cost: 120
+    description: "Der Sturm gehorcht ihr."
+    ability: "Blitzfeld"
+    ultimate: "Kettenblitz"
+    cooldown: 15
+    ultimate-cooldown: 75
+    damage: 5
+    ultimate-damage: 8
+    radius: 4
+    particle: ELECTRIC_SPARK
+    awakened-particle: END_ROD
+    sound: entity.lightning_bolt.impact
+    ultimate-sound: entity.lightning_bolt.thunder
+    bonus-damage: -1
+    recipe: {DIAMOND: 6, COPPER_BLOCK: 16, LIGHTNING_ROD: 4}
+  void_reaper:
+    name: "<dark_purple>Void Reaper"
+    awakened-name: "<dark_purple><bold>✦ Verschlinger der Leere ✦"
+    material: NETHERITE_SWORD
+    rarity: LEGENDARY
+    required-soul-level: 25
+    awakening-cost: 160
+    description: "Die Leere hungert."
+    ability: "Sog der Leere"
+    ultimate: "Singularität"
+    cooldown: 14
+    ultimate-cooldown: 80
+    damage: 3
+    ultimate-damage: 3
+    radius: 6
+    particle: PORTAL
+    awakened-particle: REVERSE_PORTAL
+    sound: entity.enderman.teleport
+    ultimate-sound: entity.warden.sonic_boom
+    bonus-damage: 0
+    recipe: {NETHERITE_INGOT: 2, ENDER_EYE: 8, CRYING_OBSIDIAN: 16}
+  shadowfang:
+    name: "<dark_gray>Shadowfang"
+    awakened-name: "<dark_gray><bold>✦ Nachtfürst ✦"
+    material: DIAMOND_SWORD
+    rarity: RARE
+    required-soul-level: 8
+    awakening-cost: 90
+    description: "Schneller als ihr Schatten."
+    ability: "Schatten-Dash"
+    ultimate: "Phantomsprung"
+    cooldown: 9
+    ultimate-cooldown: 55
+    damage: 3
+    ultimate-damage: 6
+    radius: 4
+    particle: SMOKE
+    awakened-particle: SQUID_INK
+    sound: entity.phantom.flap
+    ultimate-sound: entity.enderman.scream
+    bonus-damage: 0
+    recipe: {DIAMOND: 4, ECHO_SHARD: 1, INK_SAC: 16}
+  soul_eater:
+    name: "<dark_aqua>Soul Eater"
+    awakened-name: "<dark_aqua><bold>✦ Seelentyrann ✦"
+    material: IRON_SWORD
+    rarity: EPIC
+    required-soul-level: 15
+    awakening-cost: 120
+    description: "Jeder Treffer sammelt Seelenenergie."
+    ability: "Seelenentzug"
+    ultimate: "Seelenernte"
+    cooldown: 8
+    ultimate-cooldown: 45
+    damage: 5
+    ultimate-damage: 9
+    radius: 4
+    particle: SCULK_SOUL
+    awakened-particle: SOUL
+    sound: particle.soul_escape
+    ultimate-sound: entity.wither.spawn
+    bonus-damage: 0.5
+    energy: 30
+    ultimate-energy: 80
+    energy-per-hit: 10
+    recipe: {IRON_BLOCK: 4, SOUL_SAND: 32, GHAST_TEAR: 4}
+  dragon_slayer:
+    name: "<green>Dragon Slayer"
+    awakened-name: "<green><bold>✦ Weltenbrecher ✦"
+    material: NETHERITE_AXE
+    rarity: LEGENDARY
+    required-soul-level: 30
+    awakening-cost: 180
+    description: "Verheerend gegen Monster."
+    ability: "Drachenatem"
+    ultimate: "Gebrüll des Drachentöters"
+    cooldown: 15
+    ultimate-cooldown: 75
+    damage: 6
+    ultimate-damage: 12
+    radius: 5
+    particle: WITCH
+    awakened-particle: FLAME
+    sound: entity.ender_dragon.shoot
+    ultimate-sound: entity.ender_dragon.growl
+    bonus-damage: -2
+    monster-multiplier: 1.3
+    recipe: {NETHERITE_INGOT: 3, DRAGON_BREATH: 8, END_CRYSTAL: 2}
+  crystal_edge:
+    name: "<light_purple>Crystal Edge"
+    awakened-name: "<light_purple><bold>✦ Prismaherz ✦"
+    material: DIAMOND_SWORD
+    rarity: EPIC
+    required-soul-level: 10
+    awakening-cost: 110
+    description: "Kritische Treffer splittern wie Glas."
+    ability: "Kristallfokus"
+    ultimate: "Prismasturm"
+    cooldown: 18
+    ultimate-cooldown: 75
+    damage: 0
+    ultimate-damage: 6
+    radius: 4
+    particle: END_ROD
+    awakened-particle: ENCHANT
+    sound: block.amethyst_block.chime
+    ultimate-sound: block.amethyst_cluster.break
+    bonus-damage: 0
+    crit-multiplier: 1.25
+    crit-multiplier-pvp: 1.1
+    recipe: {DIAMOND: 4, AMETHYST_BLOCK: 16, PRISMARINE_CRYSTALS: 16}
+  windpiercer:
+    name: "<white>Windpiercer"
+    awakened-name: "<white><bold>✦ Sturmkaiser ✦"
+    material: IRON_SWORD
+    rarity: COMMON
+    required-soul-level: 1
+    awakening-cost: 60
+    description: "Leicht wie eine Brise."
+    ability: "Windstoß"
+    ultimate: "Wirbelsturm"
+    cooldown: 10
+    ultimate-cooldown: 55
+    damage: 2
+    ultimate-damage: 4
+    radius: 4
+    particle: CLOUD
+    awakened-particle: GUST
+    sound: entity.breeze.shoot
+    ultimate-sound: entity.breeze.wind_burst
+    bonus-damage: 0.5
+    recipe: {IRON_INGOT: 8, FEATHER: 16, BREEZE_ROD: 2}
+  kings_authority:
+    name: "<red>King's Authority"
+    awakened-name: "<red><bold>✦ Krone der Ewigkeit ✦"
+    material: NETHERITE_SWORD
+    rarity: MYTHIC
+    required-soul-level: 40
+    awakening-cost: 250
+    description: "Die Macht eines gefallenen Königs."
+    ability: "Königlicher Befehl"
+    ultimate: "Herrschaft"
+    cooldown: 45
+    ultimate-cooldown: 150
+    damage: 0
+    ultimate-damage: 5
+    radius: 5
+    particle: WAX_ON
+    awakened-particle: TOTEM_OF_UNDYING
+    sound: block.bell.use
+    ultimate-sound: item.totem.use
+    bonus-damage: 0
+    recipe: {NETHERITE_INGOT: 4, GOLD_BLOCK: 16, NETHER_STAR: 1}
+
+gui:
+  titles:
+    soul: "<dark_purple>✦ Soul Profil"
+    weapons: "<dark_purple>✦ Seelenwaffen"
+    altar: "<dark_red>✦ Soul Altar"
+    detail: "<dark_gray><weapon>"
+  items:
+    filler: BLACK_STAINED_GLASS_PANE
+    level: EXPERIENCE_BOTTLE
+    points: AMETHYST_SHARD
+    statistics: WRITABLE_BOOK
+    collection: NETHERITE_SWORD
+    weaponstats: TARGET
+    challenges: CLOCK
+    leaderboard: GOLDEN_HELMET
+    craft: CRAFTING_TABLE
+    upgrade: ANVIL
+    awaken: NETHER_STAR
+    back: ARROW
+
+messages:
+  prefix: "<dark_purple><bold>LateSMP</bold> <dark_gray>» "
+  no-permission: "<red>Dafür hast du keine Berechtigung."
+  players-only: "<red>Nur für Spieler."
+  loading: "<gray>Dein Profil wird noch geladen, versuche es gleich erneut."
+  reloaded: "<green>Konfiguration neu geladen."
+  unknown-weapon: "<red>Unbekannte Waffe."
+  unknown-player: "<red><player> war noch nie auf dem Server."
+  invalid-number: "<red>Ungültige Zahl."
+  usage-give: "<gray>/weapons give <white><player> <weapon>"
+  usage-weapons: "<gray>/weapons [info <weapon> | give <player> <weapon>]"
+  usage-admin: "<gray>/souladmin reload | give <player> <amount> | setlevel <player> <level> | altar"
+  given: "<green><player> hat <weapon><green> erhalten."
+  given-offline: "<green><weapon><green> für <player> gespeichert - abholbar am Soul Altar."
+  points-given: "<green><player> hat <amount> Soul Points erhalten."
+  level-set: "<green>Soul-Level von <player> auf <amount> gesetzt."
+  level-up: "<light_purple>Soul-Level <white><level></white> erreicht! +<points> Soul Points"
+  reward: "<light_purple>+<xp> Soul XP <gray>| <aqua>+<points> Soul Points"
+  no-pvp-reward: "<gray>Für diesen Kampf gibt es keine Belohnung (Farming-Schutz)."
+  challenge-done: "<gold>Herausforderung abgeschlossen: <white><name>"
+  invalid-weapon: "<red>Diese Waffe ist nicht an dich gebunden."
+  disabled-world: "<red>Hier sind Fähigkeiten deaktiviert."
+  cooldown: "<red>Abklingzeit: <seconds>s"
+  energy: "<dark_aqua>Seelenenergie: <energy>/100"
+  not-enough-energy: "<red>Zu wenig Seelenenergie (<energy>/<cost>)."
+  ability-used: "<light_purple>✦ <ability>"
+  weapon-level-up: "<weapon> <gray>ist jetzt <white>Level <level></white>!"
+  awakening-available: "<gold>Deine Waffe kann jetzt am Soul Altar erweckt werden!"
+  awakened: "<gold>Erwacht: <weapon> <gray>- Schleichen + Rechtsklick für die Ultimate."
+  awakened-title: "<dark_purple><bold>SOUL AWAKENING"
+  awakened-tag: "<gold><bold>✦ AWAKENED ✦"
+  already-awakened: "<red>Diese Waffe ist bereits erweckt."
+  awaken-needs-level: "<red>Die Waffe muss Level 10 sein."
+  not-enough-points: "<red>Du brauchst <cost> Soul Points."
+  not-owned: "<red>Du besitzt diese Waffe noch nicht."
+  max-level: "<red>Maximales Waffenlevel erreicht."
+  need-level: "<red>Benötigtes Soul-Level: <level>"
+  no-recipe: "<red>Kein gültiges Rezept konfiguriert."
+  missing-ingredients: "<red>Dir fehlen Zutaten."
+  inventory-full: "<red>Dein Inventar ist voll."
+  crafted: "<green>Du hast <weapon><green> geschmiedet!"
+  recovered: "<green><weapon><green> wurde wiederhergestellt. Alte Exemplare sind ungültig."
+  altar-protected: "<red>Dieser Altar gehört jemand anderem."
+  altar-lore:
+    - "<gray>Platzieren und mit Rechtsklick nutzen."
+  weapon-lore:
+    - "<rarity>"
+    - "<gray><description>"
+    - ""
+    - "<yellow>Rechtsklick: <white><ability> <dark_gray>(<cooldown>s)"
+    - "<gold>Ultimate (erwacht): <white><ultimate> <dark_gray>(<ultimatecooldown>s)"
+  weapon-progress:
+    - ""
+    - "<gray>Level: <white><level>/10"
+    - "<gray>Weapon XP: <white><xp>"
+    - "<gray>Kills: <white><kills> <gray>Einsätze: <white><uses>"
+  stats:
+    - "<dark_purple><bold>Soul-Statistiken"
+    - "<gray>Level: <white><level> <gray>XP: <white><xp>/<needed> <gray>Points: <white><points>"
+    - "<gray>Mob-Kills: <white><mobs> <gray>PvP-Kills: <white><pvp> <gray>Tode: <white><deaths>"
+    - "<gray>Fähigkeiten: <white><abilities> <gray>Geschmiedet: <white><crafted> <gray>Waffen: <white><weapons>"
+  top-header: "<gold>Soul-Leaderboard"
+  top-line: "<yellow><rank>. <white><player> <gray>- Level <level> (<xp> XP)"
+  gui:
+    profile-name: "<light_purple><player>"
+    profile-lore:
+      - "<gray>Soul-Level: <white><level>"
+      - "<gray>Soul Points: <white><points>"
+      - "<gray>Waffen: <white><owned>/<total>"
+    level-name: "<green>Soul Level <level>"
+    level-lore: ["<gray>Soul XP: <white><xp>", "<light_purple><bar>"]
+    points-name: "<aqua><points> Soul Points"
+    points-lore: ["<gray>Für Upgrades und Awakening am Soul Altar."]
+    statistics-name: "<yellow>Statistiken"
+    statistics-lore:
+      - "<gray>Mob-Kills: <white><mobs>"
+      - "<gray>PvP-Kills: <white><pvp>"
+      - "<gray>Tode: <white><deaths>"
+      - "<gray>Fähigkeiten: <white><abilities>"
+      - "<gray>Geschmiedet: <white><crafted>"
+    collection-name: "<gold>Weapon Collection"
+    collection-lore: ["<gray>Du besitzt <white><owned></white> Waffen.", "<yellow>Klicken zum Öffnen"]
+    weaponstats-name: "<red>Weapon Statistics"
+    weapon-stat: "<weapon><gray>: Lv <level>, <kills> Kills, <uses> Einsätze"
+    no-weapons: "<gray>Noch keine Waffen."
+    challenges-name: "<gold>Tägliche Herausforderungen"
+    challenge: "<gray><name>: <white><progress>/<goal> <dark_gray>(<xp> XP, <points> SP)"
+    leaderboard-name: "<gold>Leaderboard"
+    leaderboard-lore: ["<gray>Zeigt die Top 10 im Chat."]
+    back-name: "<gray>Zurück"
+    back-lore: []
+    not-owned: "<red>Nicht im Besitz"
+    craft-name: "<green>Schmieden"
+    recover-name: "<green>Waffe wiederherstellen"
+    ingredient: "<gray><amount>x <item> <dark_gray>(du hast <have>)"
+    required-level: "<gray>Benötigtes Soul-Level: <white><level>"
+    go-to-altar: "<yellow>Nur am Soul Altar möglich."
+    click-craft: "<yellow>Klicken zum Schmieden"
+    click-recover: "<yellow>Verloren? Klicken (kostenlos)"
+    upgrade-name: "<aqua>Waffe verbessern"
+    upgrade-lore: ["<gray>+<xp> Weapon XP für <cost> Soul Points", "<gray>Deine Points: <white><points>"]
+    awaken-name: "<gold>Soul Awakening"
+    awaken-lore: ["<gray>Benötigt Waffenlevel 10", "<gray>Kosten: <white><cost></white> Soul Points (du hast <points>)", "<red>Einmalig pro Waffe"]

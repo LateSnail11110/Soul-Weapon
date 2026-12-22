@@ -1,0 +1,28 @@
+name: LateWeapons
+version: '${project.version}'
+main: de.latesmp.lateweapons.LateWeapons
+api-version: '26.3'
+description: LateSMP - SoulWeapons
+authors: [LateSMP]
+commands:
+  soul:
+    description: Soul-Menü, Statistiken und Leaderboard
+    usage: /soul [stats|top]
+  weapons:
+    description: Waffenübersicht
+    usage: /weapons [info <weapon>|give <player> <weapon>]
+  souladmin:
+    description: Administration
+    usage: /souladmin <reload|give|setlevel|altar>
+permissions:
+  lateweapons.use:
+    default: true
+  lateweapons.admin:
+    default: op
+    children:
+      lateweapons.give: true
+      lateweapons.reload: true
+  lateweapons.give:
+    default: op
+  lateweapons.reload:
+    default: op
